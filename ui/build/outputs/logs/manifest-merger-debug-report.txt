@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml:2:13-83
+INJECTED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml:2:13-83
+	package
+		INJECTED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml
+	xmlns:android
+		ADDED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml:2:23-81
+uses-sdk
+INJECTED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml reason: use-sdk injection requested
+INJECTED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml
+INJECTED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml
+	android:targetSdkVersion
+		INJECTED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml
+	android:minSdkVersion
+		INJECTED from /Users/josecasado/AndroidStudioProjects/LibrarySearch/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11423470127381625130.xml
