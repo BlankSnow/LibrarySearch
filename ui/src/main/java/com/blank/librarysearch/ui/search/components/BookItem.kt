@@ -22,6 +22,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.blank.librarysearch.domain.model.Book
@@ -89,5 +90,25 @@ fun BookItem(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun BookItemPreview() {
+    MaterialTheme {
+        BookItem(
+            book = Book(
+                key = "/works/OL1",
+                title = "Clean Code: A Handbook of Agile Software Craftsmanship",
+                authors = listOf("Robert C. Martin"),
+                publishers = listOf("Prentice Hall"),
+                firstPublishYear = 2008,
+                numberOfPagesMedian = 464,
+                coverId = 123L,
+                coverUrl = null,
+            ),
+            onBookClick = {}
+        )
     }
 }
