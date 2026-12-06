@@ -6,6 +6,7 @@ import com.blank.librarysearch.domain.model.Book
 import com.blank.librarysearch.domain.usecase.SearchBooksUseCase
 import com.blank.librarysearch.ui.R
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.IOException
 import java.net.UnknownHostException
+import kotlin.time.Duration.Companion.milliseconds
 
 class SearchViewModel(
     private val searchBooksUseCase: SearchBooksUseCase,
@@ -39,6 +41,7 @@ class SearchViewModel(
 
         searchJob = viewModelScope.launch {
             setLoadingState(query)
+            delay(DEBOUNCE_MILLIS.milliseconds)
             searchBooksUseCase(trimmedQuery)
                 .onSuccess { books -> setSuccessState(query, books) }
                 .onFailure { throwable -> setErrorState(query, throwable) }
@@ -82,5 +85,9 @@ class SearchViewModel(
         }
 
         _uiState.update { SearchUiState.Error(query = query, messageResId = resId) }
+    }
+
+    companion object {
+        const val DEBOUNCE_MILLIS = 300L
     }
 }

@@ -21,8 +21,8 @@ class SearchBooksUseCaseTest {
     }
 
     @Test
-    fun `invoke with blank query returns success empty list without calling repository`() = runTest {
-        val result = searchBooksUseCase("   ")
+    fun `invoke with query shorter than 3 characters returns success empty list without calling repository`() = runTest {
+        val result = searchBooksUseCase("  ab  ")
 
         assertTrue(result.isSuccess)
         assertEquals(emptyList<Book>(), result.getOrNull())
