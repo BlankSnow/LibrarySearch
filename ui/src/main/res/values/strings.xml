@@ -16,5 +16,6 @@
     <string name="detail_publishers">Editorial/es: %1$s</string>
     <string name="detail_pages_median">Mediana de páginas: %1$d pág.</string>
     <string name="error_unexpected">Ha ocurrido un error inesperado</string>
+    <string name="error_network">Sin conexión a Internet. Comprueba tu red.</string>
     <string name="action_retry">Reintentar</string>
 </resources>

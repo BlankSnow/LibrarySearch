@@ -16,5 +16,6 @@
     <string name="detail_publishers">Publisher/s: %1$s</string>
     <string name="detail_pages_median">Median pages: %1$d pages</string>
     <string name="error_unexpected">An unexpected error occurred</string>
+    <string name="error_network">No Internet connection. Please check your network.</string>
     <string name="action_retry">Retry</string>
 </resources>

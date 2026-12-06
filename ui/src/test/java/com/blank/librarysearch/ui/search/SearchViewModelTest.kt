@@ -4,6 +4,7 @@ import app.cash.turbine.test
 import com.blank.librarysearch.domain.model.Book
 import com.blank.librarysearch.domain.repository.BookRepository
 import com.blank.librarysearch.domain.usecase.SearchBooksUseCase
+import com.blank.librarysearch.ui.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -13,11 +14,10 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -44,15 +44,12 @@ class SearchViewModelTest {
     @Test
     fun `initial state is empty`() {
         val state = viewModel.uiState.value
+        assertTrue(state is SearchUiState.Empty)
         assertEquals("", state.query)
-        assertFalse(state.isLoading)
-        assertTrue(state.books.isEmpty())
-        assertNull(state.errorMessage)
-        assertNull(state.selectedBook)
     }
 
     @Test
-    fun `onQueryChanged with blank string clears search books`() = runTest(testDispatcher) {
+    fun `onQueryChanged with blank string sets Empty state`() = runTest(testDispatcher) {
         viewModel.uiState.test {
             assertEquals("", awaitItem().query)
 
@@ -60,9 +57,8 @@ class SearchViewModelTest {
             testDispatcher.scheduler.advanceUntilIdle()
 
             val state = awaitItem()
+            assertTrue(state is SearchUiState.Empty)
             assertEquals("   ", state.query)
-            assertFalse(state.isLoading)
-            assertTrue(state.books.isEmpty())
         }
     }
 
@@ -91,15 +87,40 @@ class SearchViewModelTest {
             assertEquals("Kotlin", stateQuery.query)
 
             val stateLoading = awaitItem()
-            assertTrue(stateLoading.isLoading)
+            assertTrue(stateLoading is SearchUiState.Loading)
 
             testDispatcher.scheduler.advanceUntilIdle()
 
             val stateSuccess = awaitItem()
-            assertFalse(stateSuccess.isLoading)
-            assertEquals(sampleBooks, stateSuccess.books)
-            assertNull(stateSuccess.errorMessage)
+            assertTrue(stateSuccess is SearchUiState.Success)
+            assertEquals(sampleBooks, (stateSuccess as SearchUiState.Success).books)
         }
+    }
+
+    @Test
+    fun `onQueryChanged with valid query returning empty list sets Success state with empty books`() = runTest(testDispatcher) {
+        fakeRepository.searchResult = Result.success(emptyList())
+
+        viewModel.onQueryChanged("NonExistentBook12345")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertTrue(state is SearchUiState.Success)
+        assertEquals("NonExistentBook12345", state.query)
+        assertTrue((state as SearchUiState.Success).books.isEmpty())
+    }
+
+    @Test
+    fun `onQueryChanged when repository fails with network exception sets Error state with messageResId`() = runTest(testDispatcher) {
+        val exception = IOException("Network error")
+        fakeRepository.searchResult = Result.failure(exception)
+
+        viewModel.onQueryChanged("Kotlin")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertTrue(state is SearchUiState.Error)
+        assertEquals(R.string.error_network, (state as SearchUiState.Error).messageResId)
     }
 
     @Test
@@ -129,13 +150,14 @@ class SearchViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         val finalState = viewModel.uiState.value
+        assertTrue(finalState is SearchUiState.Success)
         assertEquals("New", finalState.query)
-        assertEquals(newBooks, finalState.books)
+        assertEquals(newBooks, (finalState as SearchUiState.Success).books)
         assertEquals("New", fakeRepository.lastQuery)
     }
 
     @Test
-    fun `selectBook updates selectedBook in state`() {
+    fun `selectBook updates selectedBook in state when in Success state`() = runTest(testDispatcher) {
         val sampleBook = Book(
             key = "/works/OL1",
             title = "Clean Code",
@@ -147,9 +169,15 @@ class SearchViewModelTest {
             coverUrl = null,
         )
 
+        fakeRepository.searchResult = Result.success(listOf(sampleBook))
+        viewModel.onQueryChanged("Clean")
+        testDispatcher.scheduler.advanceUntilIdle()
+
         viewModel.selectBook(sampleBook)
 
-        assertEquals(sampleBook, viewModel.uiState.value.selectedBook)
+        val currentState = viewModel.uiState.value
+        assertTrue(currentState is SearchUiState.Success)
+        assertEquals(sampleBook, (currentState as SearchUiState.Success).selectedBook)
     }
 
     private class FakeBookRepository : BookRepository {

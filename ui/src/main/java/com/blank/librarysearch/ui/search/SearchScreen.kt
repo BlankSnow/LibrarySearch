@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.blank.librarysearch.domain.model.Book
 import com.blank.librarysearch.ui.R
@@ -89,20 +90,18 @@ fun SearchScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                when {
-                    uiState.isLoading -> {
+                when (uiState) {
+                    is SearchUiState.Loading -> {
                         CircularProgressIndicator()
                     }
 
-                    uiState.errorMessage != null -> {
-                        val displayError = uiState.errorMessage.takeIf { it.isNotBlank() }
-                            ?: stringResource(id = R.string.error_unexpected)
+                    is SearchUiState.Error -> {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier.padding(16.dp)
                         ) {
                             Text(
-                                text = displayError,
+                                text = stringResource(id = uiState.messageResId),
                                 color = MaterialTheme.colorScheme.error,
                                 style = MaterialTheme.typography.bodyLarge,
                                 textAlign = TextAlign.Center
@@ -114,17 +113,7 @@ fun SearchScreen(
                         }
                     }
 
-                    uiState.books.isEmpty() && uiState.query.trim().isNotEmpty() -> {
-                        Text(
-                            text = stringResource(id = R.string.search_no_results, uiState.query),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(16.dp)
-                        )
-                    }
-
-                    uiState.books.isEmpty() -> {
+                    is SearchUiState.Empty -> {
                         Text(
                             text = stringResource(id = R.string.search_empty_prompt),
                             style = MaterialTheme.typography.bodyLarge,
@@ -134,23 +123,60 @@ fun SearchScreen(
                         )
                     }
 
-                    else -> {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            items(
-                                items = uiState.books,
-                                key = { it.key }
-                            ) { book ->
-                                BookItem(
-                                    book = book,
-                                    onBookClick = onBookClick
-                                )
+                    is SearchUiState.Success -> {
+                        if (uiState.books.isEmpty()) {
+                            Text(
+                                text = stringResource(id = R.string.search_no_results, uiState.query),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(16.dp)
+                            )
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize()
+                            ) {
+                                items(
+                                    items = uiState.books,
+                                    key = { it.key }
+                                ) { book ->
+                                    BookItem(
+                                        book = book,
+                                        onBookClick = onBookClick
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SearchScreenSuccessPreview() {
+    MaterialTheme {
+        SearchScreen(
+            uiState = SearchUiState.Success(
+                query = "Clean Code",
+                books = listOf(
+                    Book(
+                        key = "key1",
+                        title = "Clean Code",
+                        authors = listOf("Robert C. Martin"),
+                        publishers = listOf("Prentice Hall"),
+                        firstPublishYear = 2008,
+                        numberOfPagesMedian = 464,
+                        coverId = null,
+                        coverUrl = null,
+                    )
+                )
+            ),
+            onQueryChanged = {},
+            onBookClick = {},
+            onRetry = {}
+        )
     }
 }

@@ -1,5 +1,6 @@
 package com.blank.librarysearch.ui.detail
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,6 +28,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.blank.librarysearch.domain.model.Book
@@ -59,17 +63,27 @@ fun BookDetailScreen(
         }
     ) { paddingValues ->
         if (book == null) {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
                     .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = stringResource(id = R.string.detail_no_book_selected),
-                    style = MaterialTheme.typography.bodyLarge
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.detail_no_book_selected),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(onClick = onBackClick) {
+                        Text(text = stringResource(id = R.string.cd_back))
+                    }
+                }
             }
         } else {
             Column(
@@ -139,5 +153,25 @@ fun BookDetailScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun BookDetailScreenPreview() {
+    MaterialTheme {
+        BookDetailScreen(
+            book = Book(
+                key = "/works/OL1",
+                title = "Clean Code: A Handbook of Agile Software Craftsmanship",
+                authors = listOf("Robert C. Martin"),
+                publishers = listOf("Prentice Hall"),
+                firstPublishYear = 2008,
+                numberOfPagesMedian = 464,
+                coverId = null,
+                coverUrl = null,
+            ),
+            onBackClick = {}
+        )
     }
 }

@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.blank.librarysearch.ui.detail.BookDetailScreen
 import com.blank.librarysearch.ui.search.SearchScreen
+import com.blank.librarysearch.ui.search.SearchUiState
 import com.blank.librarysearch.ui.search.SearchViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -44,8 +45,9 @@ fun LibraryNavigation(
         }
 
         composable(Screen.Detail.route) {
+            val selectedBook = (uiState as? SearchUiState.Success)?.selectedBook
             BookDetailScreen(
-                book = uiState.selectedBook,
+                book = selectedBook,
                 onBackClick = {
                     navController.popBackStack()
                 }
