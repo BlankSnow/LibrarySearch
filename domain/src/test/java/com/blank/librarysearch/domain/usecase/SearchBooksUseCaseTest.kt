@@ -33,7 +33,7 @@ class SearchBooksUseCaseTest {
     fun `invoke with valid query trims whitespace and returns repository books`() = runTest {
         val expectedBooks = listOf(
             Book(
-                key = "cleanCodeKey",
+                key = "key1",
                 title = "Book Title",
                 authors = listOf("Jose Casado"),
                 publishers = listOf("Editorial Guerrero"),
