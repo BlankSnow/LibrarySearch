@@ -33,21 +33,27 @@ El proyecto está estructurado en 4 módulos desacoplados para garantizar la sep
 
 ## 💡 Decisiones Técnicas Destacadas
 
-### 1. Manejo de Concurrencia y Cancelación
-- Cada nueva pulsación o cambio de texto en el campo de búsqueda cancela explícitamente la corrutina previa mediante `searchJob?.cancel()`.
-- Se evita la llegada de resultados desordenados o desactualizados (*Race Conditions*), garantizando que solo la última búsqueda se muestre en pantalla.
+### 1. Modelado de Estado de UI con `sealed interface`
+- La interfaz de usuario se modela mediante la `sealed interface SearchUiState` con 4 estados mutuamente excluyentes (`Empty`, `Loading`, `Success` y `Error`).
+- Elimina los estados imposibles en tiempo de compilación y permite un renderizado exhaustivo con `when (uiState)` en Jetpack Compose.
 
-### 2. Caché en Memoria con TTL (3 minutos)
+### 2. Manejo de Concurrencia, Debounce y Cancelación
+- **Debounce de 300 ms:** Se aplica un retardo inteligente (`delay(300L)`) en el `SearchViewModel` mientras el usuario teclea. Solo se ejecuta la llamada a la red cuando el usuario deja de escribir, reduciendo drásticamente las peticiones innecesarias.
+- **Cancelación Explícita (`searchJob?.cancel()`):** Cada nuevo cambio en la consulta cancela explícitamente la corrutina previa, evitando condiciones de carrera (*Race Conditions*).
+- **Validación de Longitud Mínima (3 Caracteres):** La API de Open Library rechaza consultas de menos de 3 caracteres con un error HTTP 422. El `SearchBooksUseCase` intercepta y previene estas llamadas en el dominio.
+
+### 3. Caché en Memoria con TTL (3 minutos)
 - **Normalización de Claves:** Las consultas se almacenan bajo clave normalizada (`trim().lowercase()`).
 - **Inyección de Reloj (`TimeProvider`):** Se inyecta una interfaz funcional para consultar el tiempo actual, haciendo deterministas y sencillos los tests de caducidad de caché.
-- **Limpieza Oportunista (*Opportunistic Cleanup*):** En cada lectura/escritura (`get`/`put`) se purgan las entradas que superen el TTL (3 minutos configurable), evitando fugas de memoria sin necesidad de hilos en segundo plano.
+- **Limpieza Oportunista (*Opportunistic Cleanup*):** En cada lectura/escritura (`get`/`put`) se purgan automáticamente las entradas que superen el TTL (3 minutos configurable), evitando fugas de memoria sin necesidad de hilos en segundo plano.
 
-### 3. Testing
+### 4. Testing
 - **Estrategia de Fakes:** Se prefieren **Fake Repositories/APIs** frente a librerías de mocks para evitar problemas conocidos de bytecode/reflection con `kotlin.Result` (`value class`).
 - **Tests con Turbine:** Verificación paso a paso de las emisiones de `StateFlow` en el `SearchViewModel`.
 
-### 4. Localización
+### 5. Localización y Manejo de Errores
 - Textos extraídos en archivos de recursos `strings.xml`. Soporte multiidioma para **Español (por defecto)** e **Inglés (`values-en`)**.
+- Mapeo de excepciones de red (`UnknownHostException`, `IOException`) a IDs de recursos (`R.string.error_network`), garantizando mensajes amigables y localizados sin cadenas hardcodeadas en el ViewModel.
 
 ---
 
