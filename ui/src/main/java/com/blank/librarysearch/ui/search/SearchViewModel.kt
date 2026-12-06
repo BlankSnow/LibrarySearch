@@ -64,12 +64,17 @@ class SearchViewModel(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = throwable.message ?: "An unexpected error occurred"
+                            errorMessage = throwable.message.orEmpty()
                         )
                     }
                 }
             )
         }
+    }
+
+    fun retry() {
+        clearError()
+        searchBooks(_uiState.value.query)
     }
 
     fun selectBook(book: Book?) {

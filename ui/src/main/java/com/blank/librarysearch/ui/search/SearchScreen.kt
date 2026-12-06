@@ -2,14 +2,17 @@ package com.blank.librarysearch.ui.search
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -36,6 +39,7 @@ fun SearchScreen(
     uiState: SearchUiState,
     onQueryChanged: (String) -> Unit,
     onBookClick: (Book) -> Unit,
+    onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -91,13 +95,23 @@ fun SearchScreen(
                     }
 
                     uiState.errorMessage != null -> {
-                        Text(
-                            text = uiState.errorMessage,
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodyLarge,
-                            textAlign = TextAlign.Center,
+                        val displayError = uiState.errorMessage.takeIf { it.isNotBlank() }
+                            ?: stringResource(id = R.string.error_unexpected)
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier.padding(16.dp)
-                        )
+                        ) {
+                            Text(
+                                text = displayError,
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodyLarge,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Button(onClick = onRetry) {
+                                Text(text = stringResource(id = R.string.action_retry))
+                            }
+                        }
                     }
 
                     uiState.books.isEmpty() && uiState.query.trim().isNotEmpty() -> {

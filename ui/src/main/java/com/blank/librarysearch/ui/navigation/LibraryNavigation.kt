@@ -38,7 +38,8 @@ fun LibraryNavigation(
                 onBookClick = { book ->
                     viewModel.selectBook(book)
                     navController.navigate(Screen.Detail.route)
-                }
+                },
+                onRetry = viewModel::retry
             )
         }
 
