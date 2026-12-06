@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class SearchViewModel(
-    private val searchBooksUseCase: SearchBooksUseCase
+    private val searchBooksUseCase: SearchBooksUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SearchUiState())
@@ -30,45 +30,15 @@ class SearchViewModel(
 
         val trimmedQuery = query.trim()
         if (trimmedQuery.isEmpty()) {
-            _uiState.update {
-                it.copy(
-                    isLoading = false,
-                    books = emptyList(),
-                    errorMessage = null
-                )
-            }
+            setEmptyState()
             return
         }
 
         searchJob = viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    isLoading = true,
-                    errorMessage = null
-                )
-            }
-
-            val result = searchBooksUseCase(trimmedQuery)
-
-            result.fold(
-                onSuccess = { books ->
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            books = books,
-                            errorMessage = null
-                        )
-                    }
-                },
-                onFailure = { throwable ->
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            errorMessage = throwable.message.orEmpty()
-                        )
-                    }
-                }
-            )
+            setLoadingState()
+            searchBooksUseCase(trimmedQuery)
+                .onSuccess { books -> setSuccessState(books) }
+                .onFailure { throwable -> setErrorState(throwable.message.orEmpty()) }
         }
     }
 
@@ -83,5 +53,43 @@ class SearchViewModel(
 
     fun clearError() {
         _uiState.update { it.copy(errorMessage = null) }
+    }
+
+    private fun setEmptyState() {
+        _uiState.update {
+            it.copy(
+                isLoading = false,
+                books = emptyList(),
+                errorMessage = null
+            )
+        }
+    }
+
+    private fun setLoadingState() {
+        _uiState.update {
+            it.copy(
+                isLoading = true,
+                errorMessage = null
+            )
+        }
+    }
+
+    private fun setSuccessState(books: List<Book>) {
+        _uiState.update {
+            it.copy(
+                isLoading = false,
+                books = books,
+                errorMessage = null
+            )
+        }
+    }
+
+    private fun setErrorState(message: String) {
+        _uiState.update {
+            it.copy(
+                isLoading = false,
+                errorMessage = message
+            )
+        }
     }
 }
