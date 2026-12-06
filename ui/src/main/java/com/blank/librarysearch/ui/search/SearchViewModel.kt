@@ -59,10 +59,6 @@ class SearchViewModel(
         }
     }
 
-    fun clearError() {
-        setEmptyState(_uiState.value.query)
-    }
-
     private fun setEmptyState(query: String) {
         _uiState.update { SearchUiState.Empty(query = query) }
     }
