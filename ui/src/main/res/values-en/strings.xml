@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_screen_title">Library Search</string>
+    <string name="search_placeholder">Search books by title or author…</string>
+    <string name="cd_search_icon">Search icon</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="search_empty_prompt">Type a book title to start searching</string>
+    <string name="search_no_results">No books found for \"%1$s\"</string>
+    <string name="search_item_published_year">Published in %1$d</string>
+
+    <string name="detail_screen_title">Book Details</string>
+    <string name="cd_back">Back</string>
+    <string name="detail_no_book_selected">No book selected.</string>
+    <string name="detail_authors">Author/s: %1$s</string>
+    <string name="detail_first_publish_year">First publication year: %1$d</string>
+    <string name="detail_publishers">Publisher/s: %1$s</string>
+    <string name="detail_pages_median">Median pages: %1$d pages</string>
+    <string name="error_unexpected">An unexpected error occurred</string>
+</resources>

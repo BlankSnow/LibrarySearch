@@ -24,10 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.blank.librarysearch.domain.model.Book
+import com.blank.librarysearch.ui.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,12 +42,12 @@ fun BookDetailScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text(text = "Detalle del Libro") },
+                title = { Text(text = stringResource(id = R.string.detail_screen_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
+                            contentDescription = stringResource(id = R.string.cd_back)
                         )
                     }
                 },
@@ -65,7 +67,7 @@ fun BookDetailScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "No hay ningún libro seleccionado.",
+                    text = stringResource(id = R.string.detail_no_book_selected),
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
@@ -100,7 +102,7 @@ fun BookDetailScreen(
                 if (book.authors.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Autor(es): ${book.authors.joinToString(", ")}",
+                        text = stringResource(id = R.string.detail_authors, book.authors.joinToString(", ")),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -109,7 +111,7 @@ fun BookDetailScreen(
                 book.firstPublishYear?.let { year ->
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "Año de primera publicación: $year",
+                        text = stringResource(id = R.string.detail_first_publish_year, year),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -118,7 +120,10 @@ fun BookDetailScreen(
                 if (book.publishers.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Editorial(es): ${book.publishers.take(3).joinToString(", ")}",
+                        text = stringResource(
+                            id = R.string.detail_publishers,
+                            book.publishers.take(3).joinToString(", ")
+                        ),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -127,7 +132,7 @@ fun BookDetailScreen(
                 book.numberOfPagesMedian?.let { pages ->
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Mediana de páginas: $pages pág.",
+                        text = stringResource(id = R.string.detail_pages_median, pages),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )

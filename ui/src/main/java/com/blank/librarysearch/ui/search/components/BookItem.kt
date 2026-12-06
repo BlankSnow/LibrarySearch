@@ -19,11 +19,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.blank.librarysearch.domain.model.Book
+import com.blank.librarysearch.ui.R
 
 @Composable
 fun BookItem(
@@ -80,7 +82,7 @@ fun BookItem(
                 book.firstPublishYear?.let { year ->
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Publicado en $year",
+                        text = stringResource(id = R.string.search_item_published_year, year),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.secondary
                     )

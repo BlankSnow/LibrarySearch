@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_screen_title">Búsqueda de Libros</string>
+    <string name="search_placeholder">Buscar libros por título o autor…</string>
+    <string name="cd_search_icon">Icono de búsqueda</string>
+    <string name="cd_clear_search">Limpiar búsqueda</string>
+    <string name="search_empty_prompt">Escribe el nombre de un libro para comenzar la búsqueda</string>
+    <string name="search_no_results">No se encontraron libros para \"%1$s\"</string>
+    <string name="search_item_published_year">Publicado en %1$d</string>
+
+    <string name="detail_screen_title">Detalle del Libro</string>
+    <string name="cd_back">Volver</string>
+    <string name="detail_no_book_selected">No hay ningún libro seleccionado.</string>
+    <string name="detail_authors">Autor/es: %1$s</string>
+    <string name="detail_first_publish_year">Año de primera publicación: %1$d</string>
+    <string name="detail_publishers">Editorial/es: %1$s</string>
+    <string name="detail_pages_median">Mediana de páginas: %1$d pág.</string>
+    <string name="error_unexpected">Ha ocurrido un error inesperado</string>
+</resources>

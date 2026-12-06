@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -24,9 +23,11 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.blank.librarysearch.domain.model.Book
+import com.blank.librarysearch.ui.R
 import com.blank.librarysearch.ui.search.components.BookItem
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,7 +42,7 @@ fun SearchScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text(text = "Library Search") },
+                title = { Text(text = stringResource(id = R.string.search_screen_title)) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -60,11 +61,11 @@ fun SearchScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                placeholder = { Text(text = "Buscar libros por título o autor...") },
+                placeholder = { Text(text = stringResource(id = R.string.search_placeholder)) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Search,
-                        contentDescription = "Icono de búsqueda"
+                        contentDescription = stringResource(id = R.string.cd_search_icon)
                     )
                 },
                 trailingIcon = {
@@ -72,7 +73,7 @@ fun SearchScreen(
                         IconButton(onClick = { onQueryChanged("") }) {
                             Icon(
                                 imageVector = Icons.Default.Clear,
-                                contentDescription = "Limpiar búsqueda"
+                                contentDescription = stringResource(id = R.string.cd_clear_search)
                             )
                         }
                     }
@@ -101,7 +102,7 @@ fun SearchScreen(
 
                     uiState.books.isEmpty() && uiState.query.trim().isNotEmpty() -> {
                         Text(
-                            text = "No se encontraron libros para \"${uiState.query}\"",
+                            text = stringResource(id = R.string.search_no_results, uiState.query),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -111,11 +112,11 @@ fun SearchScreen(
 
                     uiState.books.isEmpty() -> {
                         Text(
-                            text = "Escribe el nombre de un libro para comenzar la búsqueda",
+                            text = stringResource(id = R.string.search_empty_prompt),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(16.dp)
+                            modifier = Modifier.padding(64.dp)
                         )
                     }
 
